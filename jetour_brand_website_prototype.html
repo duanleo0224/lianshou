@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JETOUR 捷途｜用行动定义旅途</title>
+<style>
+:root{
+  --ink:#171a19; --paper:#f2f0e9; --sand:#b8a88d; --orange:#c45b35;
+  --muted:#77786f; --line:rgba(23,26,25,.16); --white:#fff;
+  --max:1440px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,"PingFang SC","Microsoft YaHei",sans-serif}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit}
+.topbar{height:76px;position:sticky;top:0;z-index:20;background:rgba(242,240,233,.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.nav{height:100%;max-width:var(--max);margin:auto;padding:0 5%;display:flex;align-items:center;justify-content:space-between;gap:24px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.16em;font-size:21px}
+.mark{width:31px;height:31px;border:2px solid var(--ink);display:grid;place-items:center;transform:rotate(45deg);font-size:17px;line-height:1}
+.mark span{transform:rotate(-45deg)}
+.navlinks{display:flex;gap:27px;align-items:center;font-size:13px;color:#454640}
+.navlinks a{padding:28px 0;border-bottom:2px solid transparent}
+.navlinks a:hover{border-color:var(--orange);color:var(--ink)}
+.nav-cta,.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 21px;background:var(--ink);color:white;border:1px solid var(--ink);font-size:12px;letter-spacing:.08em;transition:.2s}
+.nav-cta:hover,.btn:hover{background:var(--orange);border-color:var(--orange)}
+.btn.light{background:transparent;color:var(--ink)}
+.btn.light:hover{color:white}
+.menu{display:none;background:none;border:0;font-size:24px}
+.hero{min-height:690px;background:linear-gradient(100deg,rgba(12,17,16,.88),rgba(12,17,16,.18)),radial-gradient(ellipse at 72% 60%,#77796d 0,#3e4945 32%,#202725 68%,#151a18 100%);color:white;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:68vw;height:68vw;max-width:850px;max-height:850px;border:1px solid rgba(255,255,255,.18);border-radius:50%;right:-9%;top:7%;box-shadow:0 0 0 65px rgba(255,255,255,.025),0 0 0 130px rgba(255,255,255,.02)}
+.hero-inner{max-width:var(--max);margin:auto;padding:130px 8% 90px;position:relative;z-index:2}
+.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--sand)}
+.hero h1{font-size:clamp(48px,7vw,94px);line-height:1.05;letter-spacing:-.045em;margin:24px 0;max-width:720px}
+.hero p{font-size:16px;line-height:1.9;color:rgba(255,255,255,.78);max-width:440px}
+.actions{display:flex;gap:12px;margin-top:32px;flex-wrap:wrap}
+.hero .btn{background:var(--orange);border-color:var(--orange)}
+.hero .btn.light{background:transparent;border-color:rgba(255,255,255,.65);color:white}
+.hero-meta{position:absolute;bottom:36px;left:8%;right:8%;display:flex;justify-content:space-between;color:rgba(255,255,255,.62);font-size:10px;letter-spacing:.18em;z-index:2}
+.hero-car{position:absolute;right:7%;bottom:17%;width:45%;max-width:650px;opacity:.72;z-index:1}
+.section{padding:105px 7%;max-width:var(--max);margin:auto}
+.section.dark{max-width:none;background:var(--ink);color:var(--paper)}
+.section.dark .inner{max-width:var(--max);margin:auto}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:45px}
+.kicker{color:var(--orange);font-size:11px;letter-spacing:.22em;font-weight:700}
+h2{font-size:clamp(34px,4vw,58px);letter-spacing:-.04em;line-height:1.08;margin:12px 0 0}
+.sub{max-width:430px;color:var(--muted);line-height:1.8;font-size:14px}
+.dark .sub{color:#a8aaa2}
+.model-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.model-card{background:#e6e3da;min-width:0}
+.car-art{height:250px;position:relative;overflow:hidden;background:linear-gradient(145deg,#c7c2b4,#777b72)}
+.car-art:before{content:"";position:absolute;left:9%;right:8%;bottom:24%;height:30%;border-radius:48% 35% 16% 18%;background:linear-gradient(160deg,#555b58,#171d1b 70%);transform:skewX(-9deg);box-shadow:0 18px 25px rgba(0,0,0,.24)}
+.car-art:after{content:"";position:absolute;left:25%;right:24%;bottom:49%;height:24%;background:linear-gradient(120deg,#d9d8cf,#59615e);clip-path:polygon(12% 100%,29% 0,78% 0,100% 100%);opacity:.85}
+.wheel{position:absolute;z-index:2;bottom:15%;width:48px;height:48px;border-radius:50%;background:#151817;border:8px solid #777b78;box-shadow:inset 0 0 0 5px #222;left:24%}
+.wheel.two{left:auto;right:20%}
+.car-art.alt{background:linear-gradient(145deg,#c5b8a3,#7d7465)}
+.car-art.alt2{background:linear-gradient(145deg,#9da7a1,#515b56)}
+.model-info{padding:23px 24px 25px}
+.model-info small{color:var(--muted);letter-spacing:.15em;font-size:10px}
+.model-info h3{font-size:24px;margin:8px 0}
+.model-info p{font-size:13px;color:#686a63;line-height:1.7;margin:0 0 18px}
+.text-link{font-size:12px;font-weight:700;border-bottom:1px solid var(--orange);padding-bottom:5px}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:8%;align-items:center}
+.editorial{min-height:430px;background:linear-gradient(140deg,#b6ad9d,#6b716b);position:relative;overflow:hidden}
+.editorial:before{content:"";position:absolute;inset:12%;border:1px solid rgba(255,255,255,.45)}
+.editorial:after{content:"TRAVEL  +";position:absolute;bottom:28px;left:28px;color:rgba(255,255,255,.8);font-size:12px;letter-spacing:.3em}
+.copy p{line-height:2;color:var(--muted);font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:40px;border-top:1px solid var(--line);padding-top:25px}
+.stats strong{display:block;font-size:25px;margin-bottom:8px}
+.stats span{font-size:11px;color:var(--muted)}
+.triptych{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+.triptych article{background:var(--paper);padding:35px;min-height:190px}
+.triptych b{font-size:12px;color:var(--orange);letter-spacing:.16em}
+.triptych h3{font-size:23px;margin:25px 0 8px}
+.triptych p{font-size:13px;color:var(--muted);line-height:1.7}
+.featured{display:grid;grid-template-columns:1.15fr .85fr;background:#262d2a;color:white}
+.featured-visual{min-height:430px;background:radial-gradient(ellipse at 50% 65%,#9b9a8a,#505b55 48%,#242b28 80%);position:relative}
+.featured-visual:after{content:"";position:absolute;left:13%;right:13%;bottom:23%;height:24%;border-radius:45% 35% 15% 15%;background:linear-gradient(160deg,#777d78,#101514);box-shadow:0 25px 35px #111}
+.featured-copy{padding:55px;align-self:center}
+.featured-copy p{color:#b7bbb3;line-height:1.9;font-size:14px}
+.news-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:18px}
+.news-card{border-top:1px solid var(--line);padding-top:18px}
+.news-thumb{height:170px;background:linear-gradient(140deg,#b8b09e,#747a70);margin-bottom:20px}
+.news-card small{font-size:10px;color:var(--orange);letter-spacing:.16em}
+.news-card h3{font-size:19px;line-height:1.5}
+.news-card p{font-size:13px;color:var(--muted);line-height:1.8}
+.dealer{display:grid;grid-template-columns:.8fr 1.2fr;gap:20px}
+.dealer-panel{background:#e5e2d9;padding:35px}
+.field{display:flex;flex-direction:column;gap:8px;margin:16px 0}
+label{font-size:12px;color:#5e6059}
+input,select,textarea{width:100%;border:1px solid #c9c6bc;background:transparent;padding:13px;color:var(--ink);outline:none}
+.map-panel{min-height:370px;background-color:#d9d7cd;background-image:linear-gradient(30deg,transparent 48%,rgba(255,255,255,.8) 49%,rgba(255,255,255,.8) 51%,transparent 52%),linear-gradient(120deg,transparent 48%,rgba(255,255,255,.65) 49%,rgba(255,255,255,.65) 51%,transparent 52%);background-size:100px 100px;display:grid;place-items:center;color:#74766f;text-align:center}
+.pin{font-size:32px;color:var(--orange)}
+.form-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:8%;align-items:start}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.form .full{grid-column:1/-1}
+.checkbox{display:flex;gap:9px;align-items:flex-start;font-size:11px;color:var(--muted);line-height:1.6}
+.checkbox input{width:auto;margin-top:2px}
+.footer{background:#111513;color:#eee;padding:60px 7% 25px}
+.footer-inner{max-width:var(--max);margin:auto}
+.footer-top{display:flex;justify-content:space-between;gap:30px;padding-bottom:45px;border-bottom:1px solid #454a46}
+.footer-links{display:flex;gap:25px;flex-wrap:wrap;color:#b8bcb5;font-size:12px}
+.footer-bottom{display:flex;justify-content:space-between;color:#777e77;font-size:10px;padding-top:22px;letter-spacing:.08em}
+.mobile-cta{display:none}
+@media(max-width:900px){
+ .navlinks{display:none;position:absolute;top:76px;left:0;right:0;background:var(--paper);padding:20px 7%;flex-direction:column;align-items:flex-start;border-bottom:1px solid var(--line)}
+ .navlinks.open{display:flex}.navlinks a{padding:8px 0}.menu{display:block}.nav-cta{display:none}
+ .hero{min-height:620px}.hero-inner{padding-top:110px}.hero-car{width:72%;right:-8%;bottom:12%;opacity:.35}
+ .model-grid{grid-template-columns:1fr 1fr}.split,.featured,.dealer,.form-wrap{grid-template-columns:1fr}
+ .news-grid{grid-template-columns:1fr 1fr}.news-card:first-child{grid-column:1/-1}
+ .section{padding:75px 6%}
+}
+@media(max-width:600px){
+ .hero{min-height:650px}.hero-inner{padding:100px 7% 120px}.hero h1{font-size:51px}
+ .hero-meta{font-size:8px;left:7%;right:7%}
+ .section-head{display:block}.sub{margin-top:18px}
+ .model-grid,.triptych,.news-grid{grid-template-columns:1fr}
+ .news-card:first-child{grid-column:auto}
+ .car-art{height:220px}.editorial{min-height:300px}
+ .featured-copy{padding:35px 26px}.featured-visual{min-height:280px}
+ .form{grid-template-columns:1fr}.form .full{grid-column:auto}
+ .footer-top,.footer-bottom{display:block}.footer-links{margin-top:25px}
+ .mobile-cta{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:19;background:var(--orange);color:white;justify-content:center;padding:15px;font-size:13px;letter-spacing:.12em}
+ body{padding-bottom:48px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="nav">
+  <a class="brand" href="#home"><span class="mark"><span>行</span></span><span>JETOUR</span></a>
+  <nav class="navlinks" id="navlinks">
+   <a href="#home">首页</a><a href="#brand">品牌故事</a><a href="#models">车型</a><a href="#news">新闻资讯</a><a href="#dealer">经销商</a><a href="#testdrive">预约试驾</a><a href="#contact">联系我们</a>
+  </nav>
+  <a class="nav-cta" href="#testdrive">预约试驾　↗</a>
+  <button class="menu" aria-label="打开菜单" onclick="document.getElementById('navlinks').classList.toggle('open')">☰</button>
+ </div>
+</header>
+
+<main>
+<section class="hero" id="home">
+ <svg class="hero-car" viewBox="0 0 700 260" aria-hidden="true">
+  <path d="M80 177 L115 124 Q135 105 205 100 L290 48 Q318 31 390 35 L505 55 Q542 62 573 111 L630 135 L652 177 L640 202 L55 202 L48 185Z" fill="none" stroke="rgba(255,255,255,.65)" stroke-width="3"/>
+  <path d="M217 103 L303 55 Q330 45 386 49 L490 66 L534 112Z" fill="rgba(255,255,255,.12)" stroke="rgba(255,255,255,.5)" stroke-width="2"/>
+  <circle cx="178" cy="199" r="37" fill="#171d1b" stroke="#a5aaa2" stroke-width="8"/><circle cx="178" cy="199" r="12" fill="#777e77"/>
+  <circle cx="545" cy="199" r="37" fill="#171d1b" stroke="#a5aaa2" stroke-width="8"/><circle cx="545" cy="199" r="12" fill="#777e77"/>
+ </svg>
+ <div class="hero-inner">
+  <div class="eyebrow">JETOUR · TRAVEL+</div>
+  <h1>用行动<br>定义旅途。</h1>
+  <p>世界不止一种打开方式。驶向旷野，也驶向生活；每一次出发，都让旅途拥有新的可能。</p>
+  <div class="actions"><a class="btn" href="#models">探索捷途车型 ↗</a><a class="btn light" href="#brand">了解旅行+理念</a></div>
+ </div>
+ <div class="hero-meta"><span>MAKE EVERY JOURNEY MATTER</span><span>01 — 08　/　DISCOVER JETOUR</span></div>
+</section>
+
+<section class="section" id="models">
+ <div class="section-head"><div><div class="kicker">01 / THE LINEUP</div><h2>找到你的<br>下一段旅程。</h2></div><p class="sub">从城市通勤到远方探索，选择适合自己的出行伙伴。车型、版本及当地在售情况以当地市场信息为准。</p></div>
+ <div class="model-grid">
+  <article class="model-card"><div class="car-art"><i class="wheel"></i><i class="wheel two"></i></div><div class="model-info"><small>TRAVEL SUV</small><h3>捷途 X 系列</h3><p>舒适空间与日常实用性兼顾，陪伴家庭探索更多生活半径。</p><a class="text-link" href="#model-detail">探索车型　↗</a></div></article>
+  <article class="model-card"><div class="car-art alt"><i class="wheel"></i><i class="wheel two"></i></div><div class="model-info"><small>LIGHT OFF-ROAD</small><h3>捷途旅行者</h3><p>以更鲜明的设计语言，开启城市与户外之间的自由切换。</p><a class="text-link" href="#model-detail">探索车型　↗</a></div></article>
+  <article class="model-card"><div class="car-art alt2"><i class="wheel"></i><i class="wheel two"></i></div><div class="model-info"><small>HYBRID TRAVEL</small><h3>捷途山海</h3><p>围绕新能源与多元旅行场景，拓展自在出行的边界。</p><a class="text-link" href="#model-detail">探索车型　↗</a></div></article>
+ </div>
+</section>
+
+<section class="section dark" id="brand">
+ <div class="inner">
+  <div class="split">
+   <div class="editorial"></div>
+   <div class="copy"><div class="kicker">02 / BRAND PHILOSOPHY</div><h2>旅行不只是<br>抵达目的地。</h2><p>捷途以「旅行+」为核心战略，将汽车产品与旅行生活方式连接起来。我们相信，旅途的意义不只在终点，也在每一次出发、探索和同行。</p><p>以场景化、生态化、平台化的思路，回应家庭旅行、潮玩旅行与悦野旅行的多元需求。</p><a class="btn" href="#contact">认识捷途　↗</a></div>
+  </div>
+  <div class="stats"><div><strong>活力</strong><span>VITALITY · 保持热爱</span></div><div><strong>进取</strong><span>BE ENTERPRISING · 持续探索</span></div><div><strong>行动力</strong><span>ACTION POWER · 即刻出发</span></div></div>
+ </div>
+</section>
+
+<section class="section">
+ <div class="section-head"><div><div class="kicker">03 / TRAVEL+</div><h2>让旅行，拥有更多可能。</h2></div><p class="sub">以用户真实出行场景为起点，让产品、服务与旅行生活方式彼此连接。</p></div>
+ <div class="triptych">
+  <article><b>01 / FAMILY</b><h3>家庭旅行</h3><p>舒适空间、安心陪伴，让每一段家庭旅程都从容展开。</p></article>
+  <article><b>02 / LIFESTYLE</b><h3>潮玩旅行</h3><p>为个性表达和兴趣探索提供更多装备与生活灵感。</p></article>
+  <article><b>03 / OUTDOOR</b><h3>悦野旅行</h3><p>走出熟悉路线，发现城市之外更开阔的风景。</p></article>
+ </div>
+</section>
+
+<section class="section" id="model-detail">
+ <div class="featured">
+  <div class="featured-visual"></div>
+  <div class="featured-copy"><div class="kicker">04 / MODEL SPOTLIGHT</div><h2>为探索而生。</h2><p>在这里展示重点车型的设计亮点、空间体验、动力技术与核心配置。可根据不同国家或地区替换车型名称、参数、图片及法规说明。</p><a class="btn" href="#testdrive">预约试驾　↗</a></div>
+ </div>
+</section>
+
+<section class="section" id="news">
+ <div class="section-head"><div><div class="kicker">05 / STORIES & NEWS</div><h2>旅途新鲜事。</h2></div><a class="text-link" href="#news">查看全部新闻　↗</a></div>
+ <div class="news-grid">
+  <article class="news-card"><div class="news-thumb"></div><small>BRAND STORY · 2026</small><h3>与捷途同行，发现旅途的更多可能</h3><p>品牌活动、用户故事与旅行生活方式内容展示区域。</p><a class="text-link" href="#contact">阅读全文　↗</a></article>
+  <article class="news-card"><div class="news-thumb"></div><small>PRODUCT · 2026</small><h3>探索产品设计与技术体验</h3><p>新车发布、产品动态及技术内容。</p><a class="text-link" href="#contact">阅读全文　↗</a></article>
+  <article class="news-card"><div class="news-thumb"></div><small>LOCAL EVENT · 2026</small><h3>发现你所在城市的捷途活动</h3><p>当地活动、车主活动及区域新闻。</p><a class="text-link" href="#contact">阅读全文　↗</a></article>
+ </div>
+</section>
+
+<section class="section dark" id="dealer">
+ <div class="inner">
+  <div class="section-head"><div><div class="kicker">06 / FIND A DEALER</div><h2>下一站，从这里开始。</h2></div><p class="sub">查找附近授权经销商，了解展厅地址、营业时间与联系方式。</p></div>
+  <div class="dealer">
+   <div class="dealer-panel">
+    <h3>查找经销商</h3>
+    <div class="field"><label>国家 / 地区</label><select><option>请选择国家 / 地区</option><option>中国</option><option>其他市场</option></select></div>
+    <div class="field"><label>城市</label><input placeholder="输入城市名称"></div>
+    <div class="field"><label>经销商名称（选填）</label><input placeholder="输入经销商名称"></div>
+    <button class="btn" onclick="alert('原型演示：此处接入当地经销商查询服务。')">搜索经销商　↗</button>
+   </div>
+   <div class="map-panel"><div><div class="pin">⌖</div><strong>地图 / 经销商位置</strong><p>正式上线时接入当地地图与经销商数据</p></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="section" id="testdrive">
+ <div class="form-wrap">
+  <div><div class="kicker">07 / TEST DRIVE</div><h2>亲自体验，<br>再决定下一程。</h2><p class="sub">填写预约信息，当地经销商将根据实际服务流程与您联系。字段可按当地市场法规和业务要求调整。</p></div>
+  <form class="form" onsubmit="event.preventDefault();alert('原型演示：预约信息已填写，正式上线需接入CRM及隐私授权流程。')">
+   <div class="field"><label>姓名 *</label><input required placeholder="请输入姓名"></div>
+   <div class="field"><label>联系电话 *</label><input required type="tel" placeholder="请输入联系电话"></div>
+   <div class="field"><label>意向车型 *</label><select required><option value="">请选择车型</option><option>捷途 X 系列</option><option>捷途旅行者</option><option>捷途山海</option></select></div>
+   <div class="field"><label>所在城市 *</label><input required placeholder="请输入城市"></div>
+   <div class="field"><label>意向经销商</label><select><option>请选择经销商</option></select></div>
+   <div class="field"><label>期望试驾日期</label><input type="date"></div>
+   <div class="field full"><label>补充说明</label><textarea rows="3" placeholder="其他需求（选填）"></textarea></div>
+   <div class="full checkbox"><input type="checkbox" required><span>我已阅读并同意隐私政策及个人信息处理声明，同意相关人员为预约服务联系我。</span></div>
+   <div class="full"><button class="btn" type="submit">提交预约　↗</button></div>
+  </form>
+ </div>
+</section>
+
+<section class="section" id="contact">
+ <div class="section-head"><div><div class="kicker">08 / CONTACT</div><h2>保持联系，继续向前。</h2></div><p class="sub">当地客服电话、服务邮箱、办公地址及客户服务政策由各市场团队维护。</p></div>
+ <div class="triptych">
+  <article><b>01 / CUSTOMER CARE</b><h3>客户服务</h3><p>当地客服电话<br>服务时间：以当地公布信息为准</p></article>
+  <article><b>02 / EMAIL</b><h3>电子邮箱</h3><p>当地服务邮箱<br>用于咨询、建议与客户反馈</p></article>
+  <article><b>03 / LOCATION</b><h3>办公地址</h3><p>当地办公地址<br>可配置地图与路线导航入口</p></article>
+ </div>
+</section>
+</main>
+
+<footer class="footer">
+ <div class="footer-inner">
+  <div class="footer-top"><a class="brand" href="#home"><span class="mark" style="border-color:#eee"><span>行</span></span><span>JETOUR</span></a><div class="footer-links"><a href="#brand">品牌故事</a><a href="#models">车型</a><a href="#news">新闻资讯</a><a href="#dealer">经销商</a><a href="#testdrive">预约试驾</a><a href="#contact">联系我们</a></div></div>
+  <div class="footer-bottom"><span>© JETOUR · TRAVEL+　网页概念原型</span><span>隐私政策　法律声明　Cookie 设置</span></div>
+ </div>
+</footer>
+<a class="mobile-cta" href="#testdrive">预约试驾　↗</a>
+</body>
+</html>
